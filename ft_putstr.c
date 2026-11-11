@@ -6,6 +6,18 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 00:40:01 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/11/09 00:40:02 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/11/11 23:07:16 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#include "ft_printf.h"
+
+void	ft_putstr(char *str)
+{
+	int i = 0;
+	while (str[i] != '\0')
+	{
+		write(1, &str[i],1);
+		i++;
+	}
+}

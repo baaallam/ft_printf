@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 00:39:16 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/11/09 00:46:17 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/11/11 23:03:32 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,8 +16,10 @@
 # include <stddef.h>
 # include <unistd.h>
 
-char	ft_putchar(char c);
+void	ft_printf(const char *s, ...);
+void	ft_putchar(int c);
 int		ft_strlen(char *str);
-int		ft_printf(const char *s, ...);
+void	ft_putstr(char *str);
+void	ft_putnbr(int nb);
 
 #endif
