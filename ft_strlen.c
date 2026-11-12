@@ -6,13 +6,13 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 00:39:43 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/11/09 00:59:22 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/11/12 05:00:07 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-int	ft_strlen(char *str)
+int	ft_strlen(const char *str)
 {
 	int	i;
 
@@ -21,5 +21,5 @@ int	ft_strlen(char *str)
 	{
 		i++;
 	}
-	return (0);
+	return (i);
 }
