@@ -15,15 +15,15 @@
 int	ft_putstr(char *str)
 {
 	int	i;
-	int counter;
+	int	counter;
 
 	counter = 0;
 	i = 0;
-	if(str == NULL)
+	if (str == NULL)
 	{
 		write(1, "(null)", 6);
 		counter = counter + 6;
-		return(counter);
+		return (counter);
 	}
 	while (str[i] != '\0')
 	{

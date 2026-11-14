@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 00:38:56 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/11/12 06:29:16 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/11/12 06:49:18 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,9 +29,8 @@ int	ft_printf(const char *format, ...)
 	{
 		while (format[index] != '%' && format[index] != '\0')
 		{
-			ft_putchar(format[index]);
+			counter = counter + ft_putchar(format[index]);
 			index++;
-			counter++;
 		}
 		if (format[index] == '%')
 		{
@@ -45,8 +44,7 @@ int	ft_printf(const char *format, ...)
 			else if (format[index] == 'c')
 			{
 				c = va_arg(arg, int);
-				ft_putchar(c);
-				counter++;
+				counter = counter + ft_putchar(c);
 			}
 			else if (format[index] == 's')
 			{

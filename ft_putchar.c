@@ -6,13 +6,17 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 00:40:34 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/11/11 23:05:41 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/11/12 06:48:39 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-void	ft_putchar(int c)
+int	ft_putchar(int c)
 {
+	int	i;
+
 	write(1, &c, 1);
+	i = 1;
+	return (i);
 }
