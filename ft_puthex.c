@@ -6,13 +6,13 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 14:18:05 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/11/14 15:48:54 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/11/14 17:06:59 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-int	ft_puthex(char format, unsigned int value)
+int	ft_puthex(char format, size_t value)
 {
 	int		count;
 	char	*p;

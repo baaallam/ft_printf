@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 00:38:56 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/11/12 06:49:18 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/11/14 17:25:56 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,12 +15,8 @@
 int	ft_printf(const char *format, ...)
 {
 	va_list	arg;
-	int		i;
-	int		c;
-	char	*str;
 	int		index;
 	int		counter;
-	int		cmptofputnbr;
 
 	counter = 0;
 	index = 0;
@@ -36,21 +32,11 @@ int	ft_printf(const char *format, ...)
 		{
 			index++;
 			if (format[index] == 'd')
-			{
-				i = va_arg(arg, int);
-				cmptofputnbr = ft_putnbr(i);
-				counter = counter + cmptofputnbr;
-			}
+				counter += ft_putnbr(va_arg(arg, int));
 			else if (format[index] == 'c')
-			{
-				c = va_arg(arg, int);
-				counter = counter + ft_putchar(c);
-			}
+				counter += ft_putchar(va_arg(arg, int));
 			else if (format[index] == 's')
-			{
-				str = va_arg(arg, char *);
-				counter = counter + ft_putstr(str);
-			}
+				counter += ft_putstr(va_arg(arg, char *));
 			else if (format[index] == 10)
 			{
 				write(1, "\n", 1);
