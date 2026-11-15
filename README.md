@@ -119,11 +119,11 @@ valgrind --leak-check=full ./program
 
 **Dispatching a conversion.** `checker` receives the conversion letter and uses an `if / else if` chain to call the matching function. I chose a chain because there are only nine conversions, it is easy to read, and it fits in the Norm limit of 25 lines. An unknown letter is printed as it is. No struct or array of function pointers is used, so there is no data structure beyond the format string and the variadic list.
 
-**Reading the variadic arguments.** `ft_printf` calls `va_start` once and `va_end` once. The list is passed to `checker` as a pointer (`va_list *`), so that every `va_arg` advances the caller's own list. The type given to `va_arg` matches what the caller passes: `int` for `%c`, `%d` and `%i`, `char *` for `%s`, `unsigned int` for `%u`, `%x` and `%X`, and `unsigned long` for `%p`, which has the same size as a pointer on 64-bit systems.
+**Reading the variadic arguments.** `ft_printf` calls `va_start` once and `va_end` once. The list is passed to `checker` as a pointer (`va_list *`), so that every `va_arg` advances the caller's own list. The type given to `va_arg` matches what the caller passes: `int` for `%c`, `%d` and `%i`, `char *` for `%s`, `unsigned int` for `%u`, `%x` and `%X`, and `void *` for `%p`. `ft_putptr` receives the `void *` and converts it to an `unsigned long`, which is large enough to hold an address on 64-bit systems, before printing it in hexadecimal.
 
 **Printing numbers.** Digits are produced from the last to the first by dividing and taking the remainder, but they must be printed first to last. Each number function calls itself on the number divided by the base *before* printing its own last digit, so the leading digits come out first. Signed numbers are stored in a `long` before the sign is removed, so `INT_MIN` is handled without overflow. `%u` uses an unsigned type, so no sign is ever printed. For `%x` and `%X`, one function prints in base 16 and takes the letter of the conversion to choose between the lowercase and the uppercase digits. `%p` prints `0x` followed by the address in lowercase hexadecimal, and `(nil)` when the pointer is `NULL`, as the GNU C Library does.
 
-**Counting the return value.** Each print function returns the number of characters it wrote, and the recursive ones add the count of the recursive call to their own. `checker` returns the count of one conversion, and `ft_printf` adds everything into one total. Write errors are not handled separately.
+**Counting the return value.** Each print function returns the number of characters it wrote, and the recursive ones add the count of the recursive call to their own. `checker` returns the count of one conversion, and `ft_printf` adds everything into one total. Write errors are only partly handled: `ft_puthex` and `ft_putptr` return `-1` when `write` fails, but the other functions and `ft_printf` do not check for it.
 
 **Complexity.** Time is O(n) in the length of the format string, plus one step per digit for each number. Extra space is constant, apart from the recursion depth of the number functions, which is at most the number of digits (20 for the largest unsigned 64-bit value in base 10, 16 in base 16). No memory is allocated on the heap.
 
@@ -143,7 +143,7 @@ valgrind --leak-check=full ./program
 
 ### AI usage
 
-AI was used as a learning aid and a reviewer, not to write the project code. I wrote the functions myself.
+AI was used as a learning aid and a reviewer.
 
 - **Concepts:** explanations of variadic functions and `va_list`, the `write` system call, signed and unsigned integers, number bases and recursion. Applied in `ft_printf.c`, `ft_putnbr.c`, `ft_print_unsigned.c` and `ft_puthex.c`.
 - **Edge cases:** `NULL` for `%s` and `%p`, `INT_MIN`, `0`, and negative values read as unsigned. Applied in `ft_putstr.c`, `ft_putptr.c` and `ft_putnbr.c`.

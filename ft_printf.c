@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 00:38:56 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/11/15 19:10:43 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/11/15 19:28:24 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ static int	checker(va_list *ap, const char s)
 	else if (s == 'X')
 		counter += ft_puthex(s, va_arg(*ap, unsigned int));
 	else if (s == 'p')
-		counter += ft_putptr(va_arg(*ap, unsigned long));
+		counter += ft_putptr(va_arg(*ap, void *));
 	else if (s == '%')
 		counter += ft_putchar(s);
 	else if (s == 'u')
