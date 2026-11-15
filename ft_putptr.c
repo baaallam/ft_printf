@@ -6,13 +6,13 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 14:17:36 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/11/14 17:12:25 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/11/15 01:25:16 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-int	ft_putptr(size_t var)
+int	ft_putptr(unsigned long var)
 {
 	int	count;
 

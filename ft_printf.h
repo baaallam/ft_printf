@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 00:39:16 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/11/14 17:09:34 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/11/15 01:25:07 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,8 @@ int	ft_putchar(int c);
 int	ft_strlen(const char *str);
 int	ft_putstr(char *str);
 int	ft_putnbr(int nb);
-int	ft_puthex(char format, size_t value);
-int	ft_putptr(size_t var);
+int	ft_puthex(char format, unsigned long value);
+int	ft_putptr(unsigned long var);
+int	ft_print_unsigned(unsigned long n);
 
 #endif

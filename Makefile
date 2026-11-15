@@ -6,12 +6,12 @@
 #    By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/11 23:16:42 by kbaaalla          #+#    #+#              #
-#    Updated: 2026/11/11 23:16:43 by kbaaalla         ###   ########.fr        #
+#    Updated: 2026/11/15 01:41:53 by kbaaalla         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 
-SRC = ft_printf.c ft_putchar.c ft_putstr.c ft_putnbr.c ft_strlen.c
+SRC = ft_printf.c ft_puthex.c ft_putstr.c ft_putnbr.c ft_strlen.c ft_print_unsigned.c ft_putchar.c ft_putptr.c
 
 HEADER = ft_printf.h
 
