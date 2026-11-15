@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 00:40:17 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/11/12 05:28:30 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/11/15 19:11:18 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,20 +16,20 @@ int	ft_putnbr(int nb)
 {
 	long	n;
 	char	c;
-	int		cmpt;
+	int		counter;
 
-	cmpt = 0;
+	counter = 0;
 	n = nb;
 	if (n < 0)
 	{
 		write(1, "-", 1);
-		cmpt++;
+		counter++;
 		n = -n;
 	}
 	if (n >= 10)
-		cmpt = cmpt + ft_putnbr(n / 10);
-	cmpt++;
+		counter = counter + ft_putnbr(n / 10);
+	counter++;
 	c = n % 10 + '0';
 	write(1, &c, 1);
-	return (cmpt);
+	return (counter);
 }

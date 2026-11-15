@@ -6,13 +6,13 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 00:38:56 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/11/15 01:49:12 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/11/15 19:10:43 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-static int	pourcent(va_list *ap, const char s)
+static int	checker(va_list *ap, const char s)
 {
 	int	counter;
 
@@ -55,7 +55,7 @@ int	ft_printf(const char *format, ...)
 			counter += ft_putchar(format[index]);
 		else if (format[index] == '%' && format[index + 1])
 		{
-			counter += pourcent(&arg, format[index + 1]);
+			counter += checker(&arg, format[index + 1]);
 			index++;
 		}
 		else if (format[index] == '%' && format[index + 1] == '\0')
