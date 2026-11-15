@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 00:38:56 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/11/15 19:28:24 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/11/15 21:13:08 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,6 +48,8 @@ int	ft_printf(const char *format, ...)
 
 	counter = 0;
 	index = -1;
+	if (write(1, "", 0) == -1)
+		return (-1);
 	va_start(arg, format);
 	while (format[++index])
 	{
@@ -64,6 +66,5 @@ int	ft_printf(const char *format, ...)
 			return (-1);
 		}
 	}
-	va_end(arg);
-	return (counter);
+	return (va_end(arg), counter);
 }
