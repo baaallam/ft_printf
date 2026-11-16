@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 00:40:01 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/11/12 05:45:45 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/11/15 23:25:33 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,5 +30,5 @@ int	ft_putstr(char *str)
 		write(1, &str[i], 1);
 		i++;
 	}
-	return (ft_strlen(str));
+	return (i);
 }

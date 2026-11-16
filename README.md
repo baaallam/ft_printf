@@ -125,7 +125,6 @@ valgrind --leak-check=full ./program
 
 **Counting the return value.** Each print function returns the number of characters it wrote, and the recursive ones add the count of the recursive call to their own. `checker` returns the count of one conversion, and `ft_printf` adds everything into one total. Write errors are only partly handled: `ft_puthex` and `ft_putptr` return `-1` when `write` fails, but the other functions and `ft_printf` do not check for it.
 
-**Complexity.** Time is O(n) in the length of the format string, plus one step per digit for each number. Extra space is constant, apart from the recursion depth of the number functions, which is at most the number of digits (20 for the largest unsigned 64-bit value in base 10, 16 in base 16). No memory is allocated on the heap.
 
 ## Resources
 

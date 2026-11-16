@@ -6,33 +6,33 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 00:38:56 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/11/15 21:13:08 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/11/16 01:17:59 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-static int	checker(va_list *ap, const char s)
+static int	checker(va_list ap, const char s)
 {
 	int	counter;
 
 	counter = 0;
 	if (s == 'c')
-		counter += ft_putchar(va_arg(*ap, int));
+		counter += ft_putchar(va_arg(ap, int));
 	else if (s == 'd' || s == 'i')
-		counter += ft_putnbr(va_arg(*ap, int));
+		counter += ft_putnbr(va_arg(ap, int));
 	else if (s == 's')
-		counter += ft_putstr(va_arg(*ap, char *));
+		counter += ft_putstr(va_arg(ap, char *));
 	else if (s == 'x')
-		counter += ft_puthex(s, va_arg(*ap, unsigned int));
+		counter += ft_puthex(s, va_arg(ap, unsigned int));
 	else if (s == 'X')
-		counter += ft_puthex(s, va_arg(*ap, unsigned int));
+		counter += ft_puthex(s, va_arg(ap, unsigned int));
 	else if (s == 'p')
-		counter += ft_putptr(va_arg(*ap, void *));
+		counter += ft_putptr(va_arg(ap, void *));
 	else if (s == '%')
 		counter += ft_putchar(s);
 	else if (s == 'u')
-		counter += ft_print_unsigned(va_arg(*ap, unsigned int));
+		counter += ft_print_unsigned(va_arg(ap, unsigned int));
 	else
 		counter += ft_putchar(s);
 	if (counter < 0)
@@ -48,7 +48,7 @@ int	ft_printf(const char *format, ...)
 
 	counter = 0;
 	index = -1;
-	if (write(1, "", 0) == -1)
+	if (write(1, "", 0) == -1 || format == NULL)
 		return (-1);
 	va_start(arg, format);
 	while (format[++index])
@@ -56,15 +56,9 @@ int	ft_printf(const char *format, ...)
 		if (format[index] != '%')
 			counter += ft_putchar(format[index]);
 		else if (format[index] == '%' && format[index + 1])
-		{
-			counter += checker(&arg, format[index + 1]);
-			index++;
-		}
+			counter += checker(arg, format[index++ + 1]);
 		else if (format[index] == '%' && format[index + 1] == '\0')
-		{
-			va_end(arg);
-			return (-1);
-		}
+			return (va_end(arg), -1);
 	}
 	return (va_end(arg), counter);
 }
